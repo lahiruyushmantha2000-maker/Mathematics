@@ -2,9 +2,11 @@
 <html lang="si">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ගණිත පන්තිය | 6–11 ශ්‍රේණි</title>
 <meta name="description" content="ගණිත පන්තිය (6–11 ශ්‍රේණි) — විශේෂ දැනුවත් කිරීම්, Past Paper, Tute, Modules , Lesson and Simulation.">
+<meta name="theme-color" content="#071733">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071733'/%3E%3Cpath d='M14 48V16h36' fill='none' stroke='%23f0b929' stroke-width='5'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='Georgia' font-weight='700' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -53,6 +55,44 @@
   * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid #f0b929;
+    outline-offset: 3px;
+  }
+
+  .resource-search {
+    width: 100%;
+    margin: 0 0 12px;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, 0.96);
+    padding: 11px 14px;
+    font: inherit;
+    color: var(--slate-900);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .resource-search::placeholder {
+    color: var(--slate-500);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .search-empty {
+    grid-column: 1 / -1;
+    text-align: center;
   }
 
   html, body {
@@ -1207,6 +1247,8 @@
         <p>ඔබේ ශ්‍රේණිය ක්ලික් කර පාඩම්, Games, Simulation ,Tute ,Modules ,Past papers වෙත පිවිසෙන්න.</p>
       </div>
 
+      <label for="gradeSearch" class="sr-only">ශ්‍රේණිය සොයන්න</label>
+      <input type="search" class="resource-search" id="gradeSearch" placeholder="🔎 ශ්‍රේණිය සොයන්න (උදා. 6)">
       <div class="grade-grid" id="gradeGrid"></div>
 
       <div class="bottom-nav">
@@ -1256,6 +1298,8 @@
     <div class="container">
       <div class="breadcrumb" id="bcPapers"></div>
       <div class="page-banner" id="papersBanner"></div>
+      <label for="paperSearch" class="sr-only">ප්‍රශ්න පත්‍ර සොයන්න</label>
+      <input type="search" class="resource-search" id="paperSearch" placeholder="🔎 ප්‍රශ්න පත්‍රය සොයන්න">
       <div class="filter-chips" id="paperFilters"></div>
       <div class="items-grid" id="papersList"></div>
 
@@ -1273,6 +1317,8 @@
     <div class="container">
       <div class="breadcrumb" id="bcTutes"></div>
       <div class="page-banner" id="tutesBanner"></div>
+      <label for="tuteSearch" class="sr-only">ටියුට් හෝ මොඩියුල සොයන්න</label>
+      <input type="search" class="resource-search" id="tuteSearch" placeholder="🔎 ටියුට් හෝ මොඩියුල සොයන්න">
       <div class="items-grid" id="tutesList"></div>
 
       <div class="bottom-nav">
@@ -1289,6 +1335,8 @@
     <div class="container">
       <div class="breadcrumb" id="bcLessons"></div>
       <div class="page-banner" id="lessonsBanner"></div>
+      <label for="lessonSearch" class="sr-only">පාඩම සොයන්න</label>
+      <input type="search" class="resource-search" id="lessonSearch" placeholder="🔎 පාඩම හෝ මාතෘකාව සොයන්න">
       <div class="items-grid" id="lessonsList"></div>
 
       <div class="bottom-nav">
@@ -1492,6 +1540,10 @@ const STUDENT_KEY = "lyb_student_name_v1";
 let currentRoute = { view: "welcome", grade: null, lessonId: null };
 let activePaperFilter = "all";
 let simState = { raw: "1444885630", selectedPosFromRight: 6 };
+let gradeSearchTerm = "";
+let paperSearchTerm = "";
+let tuteSearchTerm = "";
+let lessonSearchTerm = "";
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, ch => ({
@@ -1583,7 +1635,13 @@ function parseHash(rawHash) {
   const mSub = h.match(/^grade-(6|7|8|9|10|11)\/(notices|papers|tutes|lessons)$/);
   if (mSub) return { view: mSub[2], grade: Number(mSub[1]), lessonId: null };
   const mLesson = h.match(/^grade-(6|7|8|9|10|11)\/lesson\/(.+)$/);
-  if (mLesson) return { view: "lesson", grade: Number(mLesson[1]), lessonId: decodeURIComponent(mLesson[2]) };
+  if (mLesson) {
+    try {
+      return { view: "lesson", grade: Number(mLesson[1]), lessonId: decodeURIComponent(mLesson[2]) };
+    } catch (e) {
+      return { view: "welcome", grade: null, lessonId: null };
+    }
+  }
   return { view: "welcome", grade: null, lessonId: null };
 }
 
@@ -1619,7 +1677,7 @@ function showView(viewId) {
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   document.getElementById(`view-${viewId}`).classList.add("active");
   document.body.classList.toggle("welcome-mode", viewId === "welcome");
-  window.scrollTo({ top: 0, behavior: "instant" });
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
 
 function renderRoute(route) {
@@ -1679,7 +1737,15 @@ function renderGradesPage() {
     : `👋 ආයුබෝවන්!`;
 
   const grid = document.getElementById("gradeGrid");
-  grid.innerHTML = GRADES.map(g => {
+  const search = gradeSearchTerm.toLowerCase();
+  const filteredGrades = GRADES.filter(g =>
+    `${g.id} ශ්‍රේණිය`.toLowerCase().includes(search)
+  );
+  if (!filteredGrades.length) {
+    grid.innerHTML = `<div class="empty-card search-empty"><div class="empty-emoji">🔎</div><h3 class="empty-title">ශ්‍රේණිය සොයා නොගත්නි</h3><p class="empty-desc">වෙනත් ශ්‍රේණි අංකයක් ලබාදීම උත්සාහ කරන්න.</p></div>`;
+    return;
+  }
+  grid.innerHTML = filteredGrades.map(g => {
     const liveLessons = getGradeLessons(g.id).filter(l => l.status === "live").length;
     const tutesCount = getGradeTutes(g.id).length;
     const papersCount = getGradePapers(g.id).length;
@@ -1847,7 +1913,12 @@ function renderPapersPage(g) {
     { k: "past", lbl: "පසුගිය විභාග" }
   ].map(f => `<button type="button" class="chip ${activePaperFilter === f.k ? "active" : ""}" onclick="setPaperFilter('${f.k}', ${g.id})">${f.lbl}</button>`).join("");
 
-  const papers = getGradePapers(g.id).filter(p => activePaperFilter === "all" || p.type === activePaperFilter);
+  const papers = getGradePapers(g.id).filter(p =>
+    (activePaperFilter === "all" || p.type === activePaperFilter) &&
+    `${p.title || ""} ${p.desc || ""} ${p.year || ""} ${PAPER_TYPES[p.type] || ""}`
+      .toLowerCase()
+      .includes(paperSearchTerm.toLowerCase())
+  );
   const el = document.getElementById("papersList");
   if (!papers.length) {
     el.innerHTML = emptyCard("📝", `${g.label} — පාස්ට් පේපර් ළඟදීම`, "මෙම ශ්‍රේණියේ වාර විභාග, ආදර්ශ සහ පසුගිය විභාග PDF පත්‍ර ළඟදීම මෙහි උඩුගත කෙරේ.", g.label, "පාස්ට් පේපර්");
@@ -1888,7 +1959,11 @@ function renderTutesPage(g) {
     <h1>Tute &amp; මොඩියුල Download</h1>
     <p>පාඩම් මොඩියුල, සටහන් සහ අභ්‍යාස ටියුට් (PDF) මෙතැනින් බලන්න හෝ බාගත කරගන්න.</p>
   `;
-  const tutes = getGradeTutes(g.id);
+  const tutes = getGradeTutes(g.id).filter(t =>
+    `${t.title || ""} ${t.lesson || ""} ${t.desc || ""}`
+      .toLowerCase()
+      .includes(tuteSearchTerm.toLowerCase())
+  );
   const el = document.getElementById("tutesList");
   if (!tutes.length) {
     el.innerHTML = emptyCard("📘", `${g.label} — ටියුට් හා මොඩියුල ළඟදීම`, "මෙම ශ්‍රේණියේ පාඩම්වලට අදාළ PDF මොඩියුල සහ ටියුට් ළඟදීම මෙහි එකතු කෙරේ.", g.label, "ටියුට් / මොඩියුල");
@@ -1923,7 +1998,11 @@ function renderLessonsPage(g) {
     <h1>පාඩම් ලැයිස්තුව</h1>
     <p>අවශ්‍ය පාඩම ක්ලික් කර එම පාඩමට අදාළ ගේම් සහ සිමුලේෂන් වෙත පිවිසෙන්න.</p>
   `;
-  const lessons = getGradeLessons(g.id);
+  const lessons = getGradeLessons(g.id).filter(l =>
+    `${l.code || ""} ${l.title || ""} ${l.desc || ""}`
+      .toLowerCase()
+      .includes(lessonSearchTerm.toLowerCase())
+  );
   const el = document.getElementById("lessonsList");
   if (!lessons.length) {
     el.innerHTML = emptyCard("📚", `${g.label} — පාඩම් ළඟදීම එකතු කෙරේ`, "මෙම ශ්‍රේණියේ පාඩම්වලට අදාළ ගේම් සහ සිමුලේෂන් සකස් වෙමින් පවතී. දැනට 6 ශ්‍රේණියේ 'සංඛ්‍යා කලාප' ගේම් සහ සිමුලේෂන් බැලිය හැකිය.", g.label, "පාඩම් ගේම්");
@@ -2189,6 +2268,26 @@ document.getElementById("studentNameInput").addEventListener("input", () => {
     document.getElementById("nameError").textContent = "";
     input.classList.remove("error");
   }
+});
+
+document.getElementById("gradeSearch").addEventListener("input", (e) => {
+  gradeSearchTerm = e.target.value.trim();
+  renderGradesPage();
+});
+
+document.getElementById("paperSearch").addEventListener("input", (e) => {
+  paperSearchTerm = e.target.value.trim();
+  if (currentRoute.grade) renderPapersPage(getGrade(currentRoute.grade));
+});
+
+document.getElementById("tuteSearch").addEventListener("input", (e) => {
+  tuteSearchTerm = e.target.value.trim();
+  if (currentRoute.grade) renderTutesPage(getGrade(currentRoute.grade));
+});
+
+document.getElementById("lessonSearch").addEventListener("input", (e) => {
+  lessonSearchTerm = e.target.value.trim();
+  if (currentRoute.grade) renderLessonsPage(getGrade(currentRoute.grade));
 });
 
 window.addEventListener("hashchange", () => {
