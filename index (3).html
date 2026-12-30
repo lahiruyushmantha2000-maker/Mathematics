@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ගණිත අධ්‍යාපන පෝටලය | ලහිරු Y බණ්ඩාර (6–11 ශ්‍රේණි)</title>
+<meta name="description" content="6 සිට 11 ශ්‍රේණිය දක්වා සිංහල මාධ්‍ය ගණිතය — අන්තර්ක්‍රියාකාරී ගේම්, ක්‍රියාකාරකම් සහ ප්‍රශ්න පත්‍ර (PDF) එකම තැනකින්.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --muted-light: #64748b;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-soft: #eff6ff;
+    --primary-border: #bfdbfe;
+    --emerald: #059669;
+    --emerald-dark: #047857;
+    --emerald-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --violet: #7c3aed;
+    --violet-soft: #f5f3ff;
+    --wa: #16a34a;
+    --wa-dark: #15803d;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Noto Sans Sinhala", "Nirmala UI", "Iskoola Pota", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---- HEADER ---- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+  }
+
+  .brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1d4ed8, #0f2952);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
+  .brand-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.25;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--emerald-soft);
+    color: var(--emerald-dark);
+    border: 1px solid #a7f3d0;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 7px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s ease;
+  }
+
+  .header-wa:hover {
+    background: #d1fae5;
+  }
+
+  /* ---- MAIN CONTAINER ---- */
+  .container {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 14px 14px 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: linear-gradient(135deg, #0f2952 0%, #1d4ed8 65%, #2563eb 100%);
+    color: #fff;
+    border-radius: var(--radius-lg);
+    padding: 20px 18px;
+    box-shadow: 0 12px 28px rgba(15, 41, 82, 0.22);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "∑  π  △  %  ÷  ×";
+    position: absolute;
+    right: 12px;
+    bottom: -10px;
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    color: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: clamp(20px, 4.8vw, 27px);
+    font-weight: 800;
+    line-height: 1.3;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero p {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 580px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .search-wrap {
+    position: relative;
+    max-width: 520px;
+    z-index: 1;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 12px 40px 12px 40px;
+    border: none;
+    border-radius: 13px;
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 600;
+    color: #0f172a;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+  }
+
+  .search-input::placeholder {
+    color: #94a3b8;
+    font-weight: 500;
+  }
+
+  .search-input:focus {
+    outline: 3px solid #93c5fd;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    pointer-events: none;
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: #e2e8f0;
+    color: #334155;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .search-clear.show {
+    display: flex;
+  }
+
+  /* ---- QUICK ACTION CARDS ---- */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 520px) {
+    .quick-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .quick-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    text-align: left;
+    font-family: inherit;
+    width: 100%;
+  }
+
+  .quick-card:hover {
+    border-color: var(--primary-border);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  .quick-card:active {
+    transform: scale(0.985);
+  }
+
+  .quick-card.featured {
+    background: linear-gradient(135deg, #ecfdf5, #ffffff);
+    border-color: #6ee7b7;
+  }
+
+  .q-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .q-icon.blue { background: var(--primary-soft); }
+  .q-icon.amber { background: var(--amber-soft); }
+  .q-icon.green { background: #d1fae5; }
+
+  .q-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.3;
+  }
+
+  .q-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ---- SECTION HEADINGS ---- */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+  }
+
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .ghost-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .ghost-btn:hover,
+  .ghost-btn.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+
+  /* ---- GRADE SELECTOR GRID ---- */
+  .grade-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }
+
+  @media (min-width: 680px) {
+    .grade-grid {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+
+  .grade-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 8px;
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+    transition: all 0.15s ease;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    position: relative;
+  }
+
+  .grade-card:hover {
+    border-color: #93c5fd;
+    transform: translateY(-1px);
+  }
+
+  .grade-card:active {
+    transform: scale(0.97);
+  }
+
+  .grade-card.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    box-shadow: 0 6px 16px rgba(29, 78, 216, 0.16);
+  }
+
+  .grade-card.active::after {
+    content: "✓";
+    position: absolute;
+    top: 6px;
+    right: 7px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .g-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2px;
+  }
+
+  .g-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+  }
+
+  .g-count {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted-light);
+    background: #f1f5f9;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-top: 2px;
+  }
+
+  .grade-card.active .g-count {
+    background: #dbeafe;
+    color: var(--primary-dark);
+  }
+
+  .g-count.live {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  /* ---- CATEGORY TABS & SUBFILTERS ---- */
+  .tabs-bar {
+    display: flex;
+    gap: 8px;
+    background: var(--surface);
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 10px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 8px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    font-family: inherit;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 400px) {
+    .tab-btn {
+      font-size: 11.5px;
+      padding: 9px 5px;
+    }
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+  }
+
+  .subfilter-row {
+    display: none;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .subfilter-row.show {
+    display: flex;
+  }
+
+  .chip-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .chip-btn.active {
+    border-color: var(--amber);
+    background: var(--amber-soft);
+    color: #92400e;
+  }
+
+  .results-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .share-btn {
+    background: transparent;
+    border: 1px dashed #cbd5e1;
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .share-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+  }
+
+  /* ---- CONTENT CARDS ---- */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .item-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+  }
+
+  .item-card.live-game {
+    border-color: #86efac;
+    background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 55%);
+  }
+
+  .item-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  .item-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .item-emoji {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .item-emoji.game { background: #dcfce7; }
+  .item-emoji.paper { background: #fef3c7; }
+
+  .item-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 4px;
+  }
+
+  .badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .badge-grade { background: var(--primary-soft); color: var(--primary-dark); }
+  .badge-live { background: #16a34a; color: #fff; }
+  .badge-paper { background: var(--amber-soft); color: #b45309; border: 1px solid #fde68a; }
+  .badge-type { background: var(--violet-soft); color: #6d28d9; }
+
+  .item-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.35;
+  }
+
+  .item-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .item-meta {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted-light);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .item-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .cta-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    font-family: inherit;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.15s ease;
+  }
+
+  .cta-btn:active {
+    transform: scale(0.98);
+  }
+
+  .cta-play {
+    background: var(--emerald);
+    color: #fff;
+    box-shadow: 0 3px 0 var(--emerald-dark);
+  }
+
+  .cta-play:hover {
+    background: var(--emerald-dark);
+  }
+
+  .cta-download {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 0 var(--primary-dark);
+  }
+
+  .cta-download:hover {
+    background: var(--primary-dark);
+  }
+
+  /* ---- EMPTY STATE ---- */
+  .empty-state {
+    grid-column: 1 / -1;
+    background: var(--surface);
+    border: 2px dashed #cbd5e1;
+    border-radius: var(--radius-lg);
+    padding: 28px 18px;
+    text-align: center;
+  }
+
+  .empty-emoji {
+    font-size: 38px;
+    margin-bottom: 6px;
+  }
+
+  .empty-title {
+    margin: 0 0 5px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .empty-desc {
+    margin: 0 auto 14px;
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 420px;
+  }
+
+  .empty-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .soft-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    font-family: inherit;
+    text-decoration: none;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: #0f172a;
+    cursor: pointer;
+  }
+
+  .soft-link-btn.wa {
+    background: var(--emerald-soft);
+    border-color: #86efac;
+    color: #166534;
+  }
+
+  /* ---- FOOTER ---- */
+  .site-footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    margin-top: auto;
+    padding: 22px 16px;
+  }
+
+  .footer-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .footer-meta {
+    font-size: 12.5px;
+    color: #94a3b8;
+  }
+
+  .footer-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--wa);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+  }
+
+  .footer-wa:hover {
+    background: var(--wa-dark);
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: #64748b;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    padding-top: 12px;
+  }
+
+  /* ---- TOAST ---- */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 100;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" onclick="resetAll(event)">
+        <div class="brand-badge">∑</div>
+        <div class="brand-text">
+          <div class="brand-title">ගණිත අධ්‍යාපන පෝටලය</div>
+          <div class="brand-sub">ලහිරු Y බණ්ඩාර • 6–11 ශ්‍රේණි</div>
+        </div>
+      </a>
+      <a class="header-wa" id="headerWaLink" href="https://wa.me/94716224868" target="_blank" rel="noopener">
+        <span>💬</span>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-badge">🎓 සිංහල මාධ්‍ය ගණිතය • 6–11 ශ්‍රේණි</div>
+      <h1>ඔබේ ශ්‍රේණිය සහ අවශ්‍ය දේ තෝරන්න</h1>
+      <p>පාඩම් අනුව අන්තර්ක්‍රියාකාරී ගේම් සෙල්ලම් කරන්න, නවතම ප්‍රශ්න පත්‍ර (PDF) පහසුවෙන් බාගත කරගන්න.</p>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="පාඩමක් හෝ ප්‍රශ්න පත්‍රයක් සොයන්න..."
+          aria-label="පාඩමක් හෝ ප්‍රශ්න පත්‍රයක් සොයන්න"
+        >
+        <button type="button" id="searchClear" class="search-clear" aria-label="සෙවුම මකන්න">✕</button>
+      </div>
+    </section>
+
+    <!-- QUICK ENTRY CHOICES -->
+    <section class="quick-grid" aria-label="ක්ෂණික තේරීම්">
+      <button type="button" class="quick-card" onclick="jumpToTab('games')">
+        <div class="q-icon blue">🎮</div>
+        <div>
+          <div class="q-title">ගේම් සහ ක්‍රියාකාරකම්</div>
+          <div class="q-sub">පාඩම් අනුව සෙල්ලම් කරමු</div>
+        </div>
+      </button>
+      <button type="button" class="quick-card" onclick="jumpToTab('papers')">
+        <div class="q-icon amber">📄</div>
+        <div>
+          <div class="q-title">ප්‍රශ්න පත්‍ර (PDF)</div>
+          <div class="q-sub">බාගත කරගන්න</div>
+        </div>
+      </button>
+      <a class="quick-card featured" href="sankhya-kalapa.html">
+        <div class="q-icon green">🎯</div>
+        <div>
+          <div class="q-title">සංඛ්‍යා කලාප ගේම් එක</div>
+          <div class="q-sub">දැන්ම සෙල්ලම් කරන්න →</div>
+        </div>
+      </a>
+    </section>
+
+    <!-- STEP 1: GRADE SELECTOR -->
+    <section aria-label="ශ්‍රේණිය තෝරන්න">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="step-num">1</span>
+          <span>ශ්‍රේණිය තෝරන්න</span>
+        </h2>
+        <button type="button" id="allGradesBtn" class="ghost-btn active" onclick="selectGrade('all')">සියලුම ශ්‍රේණි</button>
+      </div>
+      <div class="grade-grid" id="gradeGrid"></div>
+    </section>
+
+    <!-- STEP 2: CATEGORY & RESULTS -->
+    <section id="contentSection" aria-label="පාඩම් සහ ප්‍රශ්න පත්‍ර">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="step-num">2</span>
+          <span>අවශ්‍ය කොටස තෝරන්න</span>
+        </h2>
+      </div>
+
+      <div class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="all" role="tab" aria-selected="true" onclick="selectTab('all')">✨ සියල්ල</button>
+        <button type="button" class="tab-btn" data-tab="games" role="tab" aria-selected="false" onclick="selectTab('games')">🎮 ගේම්</button>
+        <button type="button" class="tab-btn" data-tab="papers" role="tab" aria-selected="false" onclick="selectTab('papers')">📄 ප්‍රශ්න පත්‍ර</button>
+      </div>
+
+      <div class="subfilter-row" id="paperSubfilters">
+        <button type="button" class="chip-btn active" data-ptype="all" onclick="selectPaperType('all')">සියල්ල</button>
+        <button type="button" class="chip-btn" data-ptype="term" onclick="selectPaperType('term')">වාර විභාග</button>
+        <button type="button" class="chip-btn" data-ptype="model" onclick="selectPaperType('model')">ආදර්ශ පත්‍ර</button>
+        <button type="button" class="chip-btn" data-ptype="past" onclick="selectPaperType('past')">පසුගිය විභාග</button>
+        <button type="button" class="chip-btn" data-ptype="worksheet" onclick="selectPaperType('worksheet')">වැඩ පත්‍රිකා</button>
+      </div>
+
+      <div class="results-bar">
+        <span id="resultsSummary">පෙන්වමින් පවතී...</span>
+        <button type="button" class="share-btn" onclick="copyShareLink()">🔗 ලින්ක් එක පිටපත් කරන්න</button>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">ලහිරු Y බණ්ඩාර — ගණිත අධ්‍යාපන පෝටලය</div>
+      <div class="footer-meta">6 – 11 ශ්‍රේණි (සිංහල මාධ්‍ය) • ඔන්ලයින් සහ කණ්ඩායම් පන්ති • කන්තලේ</div>
+      <a class="footer-wa" id="footerWaLink" href="https://wa.me/94716224868" target="_blank" rel="noopener">
+        <span>💬</span>
+        <span>WhatsApp: 071 622 4868</span>
+      </a>
+      <div class="footer-copy">© 2026 ලහිරු Y බණ්ඩාර. සියලුම හිමිකම් ඇවිරිණි.</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">ලින්ක් එක පිටපත් කළා!</div>
+
+<script>
+/* ============================================================================
+   අලුත් ගේම් සහ ප්‍රශ්න පත්‍ර (PDF) එකතු කරන කොටස (SITE_DATA)
+   ----------------------------------------------------------------------------
+   1) අලුත් ගේම් එකක් එකතු කිරීමට: GAMES ලැයිස්තුවට { ... } කොටසක් එකතු කරන්න.
+   2) අලුත් PDF පේපර් එකක් එකතු කිරීමට: PAPERS ලැයිස්තුවට { ... } කොටසක් එකතු කරන්න.
+      (url එක ලෙස GitHub එකේ PDF ගොනුවේ නම හෝ Google Drive direct link එක දෙන්න.)
+============================================================================ */
+
+const SITE_INFO = {
+  whatsapp: "94716224868",
+  teacherName: "ලහිරු Y බණ්ඩාර"
+};
+
+const GRADES = [
+  { id: 6,  label: "6 ශ්‍රේණිය",  color: "#2563eb" },
+  { id: 7,  label: "7 ශ්‍රේණිය",  color: "#059669" },
+  { id: 8,  label: "8 ශ්‍රේණිය",  color: "#7c3aed" },
+  { id: 9,  label: "9 ශ්‍රේණිය",  color: "#db2777" },
+  { id: 10, label: "10 ශ්‍රේණිය", color: "#d97706" },
+  { id: 11, label: "11 ශ්‍රේණිය", color: "#dc2626" }
+];
+
+const PAPER_TYPE_LABELS = {
+  term: "වාර විභාග",
+  model: "ආදර්ශ පත්‍ර",
+  past: "පසුගිය විභාග",
+  worksheet: "වැඩ පත්‍රිකා"
+};
+
+const GAMES = [
+  {
+    id: "sankhya-kalapa",
+    grade: 6, // වෙනත් ශ්‍රේණියකට මාරු කිරීමට මෙහි අංකය වෙනස් කරන්න (උදා: 7)
+    icon: "🎯",
+    title: "සංඛ්‍යා කලාප ඉගෙනගමු",
+    desc: "බිලියන කලාපය තෙක් සංඛ්‍යා සම්මත ආකාරයට වෙන් කිරීම, කලාප හඳුනා ගැනීම, සංඛ්‍යා නාමයෙන් ලිවීම සහ තත්පර 60 වේග අභියෝගය.",
+    meta: ["කුඩා ක්‍රීඩා 4", "ප්‍රශ්න 43", "දුරකථන හිතකර"],
+    url: "sankhya-kalapa.html",
+    keywords: "සංඛ්‍යා කලාප මිලියන බිලියන දහස් ඒකක සම්මත ආකාරය sankhya kalapa number zones"
+  }
+  /* අලුත් ගේම් එකක් එකතු කරන ආකාරය (උදාහරණය):
+  ,{
+    id: "sadisha-sankhya",
+    grade: 8,
+    icon: "➕",
+    title: "සදිශ සංඛ්‍යා අභියෝගය",
+    desc: "සංඛ්‍යා රේඛාව භාවිතයෙන් සදිශ සංඛ්‍යා එකතු කිරීම සහ අඩු කිරීම.",
+    meta: ["ක්‍රීඩා 3", "ප්‍රශ්න 30"],
+    url: "sadisha-sankhya.html",
+    keywords: "සදිශ සංඛ්‍යා directed numbers"
+  }
+  */
+];
+
+const PAPERS = [
+  /* අලුත් PDF ප්‍රශ්න පත්‍රයක් එකතු කරන ආකාරය (උදාහරණය):
+  {
+    id: "g6-term1-2026",
+    grade: 6,
+    type: "term", // "term" | "model" | "past" | "worksheet"
+    title: "6 ශ්‍රේණිය පළමු වාර විභාග ප්‍රශ්න පත්‍රය",
+    year: "2026",
+    desc: "පිළිතුරු පත්‍රය සමඟ සම්පූර්ණ ප්‍රශ්න පත්‍රය.",
+    size: "PDF",
+    url: "g6-term1-2026.pdf", // හෝ Google Drive share link එක
+    keywords: "6 ශ්‍රේණිය පළමු වාර විභාගය"
+  }
+  */
+];
+
+/* ============================================================================
+   APP LOGIC (වෙනස් කිරීමට අවශ්‍ය නැත)
+============================================================================ */
+const STORAGE_KEY = "lyb_maths_grade_v1";
+
+const state = {
+  grade: "all",      // "all" or 6..11
+  tab: "all",        // "all" | "games" | "papers"
+  paperType: "all",  // "all" | "term" | "model" | "past" | "worksheet"
+  search: ""
+};
+
+function waUrl(message) {
+  return `https://wa.me/${SITE_INFO.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function getGradeObj(id) {
+  return GRADES.find(g => g.id === Number(id));
+}
+
+function initStateFromUrlOrStorage() {
+  const params = new URLSearchParams(window.location.search);
+  const gParam = params.get("grade");
+  const tParam = params.get("tab");
+  const pParam = params.get("type");
+
+  if (gParam === "all" || GRADES.some(g => String(g.id) === gParam)) {
+    state.grade = gParam === "all" ? "all" : Number(gParam);
+  } else {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && GRADES.some(g => String(g.id) === saved)) {
+        state.grade = Number(saved);
+      }
+    } catch (e) {}
+  }
+
+  if (["all", "games", "papers"].includes(tParam)) state.tab = tParam;
+  if (["all", "term", "model", "past", "worksheet"].includes(pParam)) state.paperType = pParam;
+}
+
+function updateUrl() {
+  try {
+    const params = new URLSearchParams();
+    if (state.grade !== "all") params.set("grade", String(state.grade));
+    if (state.tab !== "all") params.set("tab", state.tab);
+    if (state.tab === "papers" && state.paperType !== "all") params.set("type", state.paperType);
+    const qs = params.toString();
+    const newUrl = window.location.pathname + (qs ? `?${qs}` : "");
+    window.history.replaceState({}, "", newUrl);
+  } catch (e) {}
+}
+
+function renderGrades() {
+  const grid = document.getElementById("gradeGrid");
+  const allBtn = document.getElementById("allGradesBtn");
+  allBtn.classList.toggle("active", state.grade === "all");
+
+  grid.innerHTML = GRADES.map(g => {
+    const gGames = GAMES.filter(x => x.grade === g.id).length;
+    const gPapers = PAPERS.filter(x => x.grade === g.id).length;
+    const total = gGames + gPapers;
+    const isActive = state.grade === g.id;
+    let badgeText = "ළඟදීම";
+    if (total > 0) {
+      const parts = [];
+      if (gGames > 0) parts.push(`ගේම් ${gGames}`);
+      if (gPapers > 0) parts.push(`පත්‍ර ${gPapers}`);
+      badgeText = parts.join(" • ");
+    }
+    return `
+      <button type="button" class="grade-card ${isActive ? "active" : ""}" onclick="selectGrade(${g.id})">
+        <span class="g-num" style="background:${g.color}">${g.id}</span>
+        <span class="g-label">${g.label}</span>
+        <span class="g-count ${total > 0 ? "live" : ""}">${badgeText}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function getFilteredItems() {
+  const q = state.search.trim().toLowerCase();
+  const matchQuery = (item) => {
+    if (!q) return true;
+    const hay = `${item.title} ${item.desc} ${item.keywords || ""} ${item.year || ""}`.toLowerCase();
+    return hay.includes(q);
+  };
+
+  let games = (state.tab === "papers") ? [] : GAMES.filter(item => {
+    if (state.grade !== "all" && item.grade !== state.grade) return false;
+    return matchQuery(item);
+  });
+
+  let papers = (state.tab === "games") ? [] : PAPERS.filter(item => {
+    if (state.grade !== "all" && item.grade !== state.grade) return false;
+    if (state.paperType !== "all" && item.type !== state.paperType) return false;
+    return matchQuery(item);
+  });
+
+  return { games, papers };
+}
+
+function renderCardGame(item) {
+  const gObj = getGradeObj(item.grade);
+  const metaHtml = (item.meta || []).map(m => `<span>• ${escapeHtml(m)}</span>`).join("");
+  return `
+    <article class="item-card live-game">
+      <div class="item-top">
+        <div class="item-emoji game">${escapeHtml(item.icon || "🎮")}</div>
+        <div style="min-width:0; flex:1;">
+          <div class="item-badges">
+            <span class="badge badge-live">● සක්‍රියයි</span>
+            ${gObj ? `<span class="badge badge-grade">${escapeHtml(gObj.label)}</span>` : ""}
+          </div>
+          <h3 class="item-title">${escapeHtml(item.title)}</h3>
+        </div>
+      </div>
+      <p class="item-desc">${escapeHtml(item.desc)}</p>
+      ${metaHtml ? `<div class="item-meta">${metaHtml}</div>` : ""}
+      <div class="item-actions">
+        <a class="cta-btn cta-play" href="${escapeHtml(item.url)}">▶ සෙල්ලම් කරන්න</a>
+      </div>
+    </article>
+  `;
+}
+
+function renderCardPaper(item) {
+  const gObj = getGradeObj(item.grade);
+  const typeLabel = PAPER_TYPE_LABELS[item.type] || "ප්‍රශ්න පත්‍රය";
+  const isExternal = /^https?:\/\//i.test(item.url);
+  const linkAttrs = isExternal
+    ? `target="_blank" rel="noopener"`
+    : `download`;
+  return `
+    <article class="item-card">
+      <div class="item-top">
+        <div class="item-emoji paper">📄</div>
+        <div style="min-width:0; flex:1;">
+          <div class="item-badges">
+            <span class="badge badge-paper">${escapeHtml(item.size || "PDF")}</span>
+            ${gObj ? `<span class="badge badge-grade">${escapeHtml(gObj.label)}</span>` : ""}
+            <span class="badge badge-type">${escapeHtml(typeLabel)}</span>
+          </div>
+          <h3 class="item-title">${escapeHtml(item.title)}</h3>
+        </div>
+      </div>
+      <p class="item-desc">${escapeHtml(item.desc || "")}</p>
+      ${item.year ? `<div class="item-meta"><span>📅 වර්ෂය: ${escapeHtml(item.year)}</span></div>` : ""}
+      <div class="item-actions">
+        <a class="cta-btn cta-download" href="${escapeHtml(item.url)}" ${linkAttrs}>⬇ බාගත කරන්න (PDF)</a>
+      </div>
+    </article>
+  `;
+}
+
+function renderContent() {
+  // Update tab buttons
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    const active = btn.dataset.tab === state.tab;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+
+  // Update paper subfilter chips
+  const subRow = document.getElementById("paperSubfilters");
+  subRow.classList.toggle("show", state.tab === "papers");
+  document.querySelectorAll(".chip-btn").forEach(chip => {
+    chip.classList.toggle("active", chip.dataset.ptype === state.paperType);
+  });
+
+  const { games, papers } = getFilteredItems();
+  const total = games.length + papers.length;
+
+  const gradeText = state.grade === "all" ? "සියලුම ශ්‍රේණි" : getGradeObj(state.grade).label;
+  const tabText = state.tab === "games" ? "ගේම්" : (state.tab === "papers" ? "ප්‍රශ්න පත්‍ර" : "පාඩම් සහ පත්‍ර");
+  document.getElementById("resultsSummary").textContent = `${gradeText} • ${tabText} (${total})`;
+
+  const grid = document.getElementById("cardsGrid");
+  if (total === 0) {
+    const isSearch = state.search.trim().length > 0;
+    const reqMsg = `ආයුබෝවන් සර්! මට ${gradeText} සඳහා ${state.tab === "papers" ? "ප්‍රශ්න පත්‍ර" : "ගණිත ගේම් / පාඩම්"} ගැන විමසීමට අවශ්‍යයි.`;
+    let emoji = "📚";
+    let title = "මෙම කොටසට තවම ගේම් හෝ පත්‍ර එකතු කර නැත";
+    let desc = "ළඟදීම මෙම ශ්‍රේණිය සඳහා නව අන්තර්ක්‍රියාකාරී ගේම් සහ PDF ප්‍රශ්න පත්‍ර එකතු කෙරේ.";
+
+    if (isSearch) {
+      emoji = "🔍";
+      title = "ගැලපෙන කිසිවක් හමු නොවීය";
+      desc = `"${escapeHtml(state.search)}" සඳහා ප්‍රතිඵල නොමැත. වෙනත් වචනයක් උත්සාහ කරන්න නැතිනම් පෙරහන් ඉවත් කරන්න.`;
+    } else if (state.tab === "papers") {
+      emoji = "📄";
+      title = `${gradeText} — ප්‍රශ්න පත්‍ර ළඟදීම`;
+      desc = "මෙම ශ්‍රේණියට අදාළ PDF ප්‍රශ්න පත්‍ර සහ වැඩ පත්‍රිකා ළඟදීම මෙතැනින් බාගත කළ හැකිය.";
+    } else if (state.tab === "games") {
+      emoji = "🎮";
+      title = `${gradeText} — ගේම් ළඟදීම`;
+      desc = "මෙම ශ්‍රේණියේ පාඩම් සඳහා අලුත් ගේම් ළඟදීම එකතු කෙරේ. දැනට සක්‍රිය ගේම් බැලීමට 'සියලුම ශ්‍රේණි' තෝරන්න.";
+    }
+
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-emoji">${emoji}</div>
+        <h3 class="empty-title">${title}</h3>
+        <p class="empty-desc">${desc}</p>
+        <div class="empty-actions">
+          ${(state.grade !== "all" || isSearch || state.paperType !== "all")
+            ? `<button type="button" class="soft-link-btn" onclick="resetFilters()">↺ සියලුම දේ පෙන්වන්න</button>`
+            : ""}
+          <a class="soft-link-btn wa" href="${waUrl(reqMsg)}" target="_blank" rel="noopener">💬 ගුරුවරයාගෙන් ඉල්ලන්න</a>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = [
+    ...games.map(renderCardGame),
+    ...papers.map(renderCardPaper)
+  ].join("");
+}
+
+function selectGrade(grade) {
+  state.grade = grade;
+  try {
+    if (grade === "all") localStorage.removeItem(STORAGE_KEY);
+    else localStorage.setItem(STORAGE_KEY, String(grade));
+  } catch (e) {}
+  updateUrl();
+  renderGrades();
+  renderContent();
+}
+
+function selectTab(tab) {
+  state.tab = tab;
+  if (tab !== "papers") state.paperType = "all";
+  updateUrl();
+  renderContent();
+}
+
+function selectPaperType(ptype) {
+  state.paperType = ptype;
+  updateUrl();
+  renderContent();
+}
+
+function jumpToTab(tab) {
+  selectTab(tab);
+  document.getElementById("contentSection").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function resetFilters() {
+  state.grade = "all";
+  state.tab = "all";
+  state.paperType = "all";
+  state.search = "";
+  const input = document.getElementById("searchInput");
+  input.value = "";
+  document.getElementById("searchClear").classList.remove("show");
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  updateUrl();
+  renderGrades();
+  renderContent();
+}
+
+function resetAll(ev) {
+  if (ev) ev.preventDefault();
+  resetFilters();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function copyShareLink() {
+  const url = window.location.href;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => {
+      showToast("ලින්ක් එක පිටපත් කළා!");
+    }).catch(() => {
+      showToast("බ්‍රව්සරයෙන් ලින්ක් එක පිටපත් කරගන්න");
+    });
+  } else {
+    const tmp = document.createElement("input");
+    tmp.value = url;
+    document.body.appendChild(tmp);
+    tmp.select();
+    try { document.execCommand("copy"); showToast("ලින්ක් එක පිටපත් කළා!"); }
+    catch (e) { showToast("ලින්ක් එක පිටපත් කරගන්න නොහැකි විය"); }
+    document.body.removeChild(tmp);
+  }
+}
+
+// Init WhatsApp prefilled links
+const defaultWaMsg = "ආයුබෝවන් සර්! ගණිත පන්තිය / වෙබ් අඩවිය ගැන විස්තර දැනගන්න අවශ්‍යයි.";
+document.getElementById("headerWaLink").href = waUrl(defaultWaMsg);
+document.getElementById("footerWaLink").href = waUrl(defaultWaMsg);
+
+// Search events
+const searchInput = document.getElementById("searchInput");
+const searchClear = document.getElementById("searchClear");
+searchInput.addEventListener("input", () => {
+  state.search = searchInput.value;
+  searchClear.classList.toggle("show", state.search.length > 0);
+  renderContent();
+});
+searchClear.addEventListener("click", () => {
+  searchInput.value = "";
+  state.search = "";
+  searchClear.classList.remove("show");
+  renderContent();
+  searchInput.focus();
+});
+
+// Boot
+initStateFromUrlOrStorage();
+renderGrades();
+renderContent();
+</script>
+</body>
+</html>
