@@ -314,6 +314,9 @@
     position: relative;
     z-index: 2;
     background: #fff;
+    isolation: isolate;
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
   }
 
   .welcome-photo {
@@ -379,24 +382,35 @@
 
   .welcome-title {
     margin: 0 0 8px;
-    font-size: clamp(22px, 5.6vw, 28px);
-    font-weight: 800;
+    font-size: clamp(24px, 5.6vw, 30px);
+    font-weight: 900;
     color: var(--navy-950);
-    line-height: 1.5;
+    line-height: 1.42;
     text-wrap: balance;
     word-break: normal;
     overflow-wrap: normal;
+    text-rendering: geometricPrecision;
+    font-synthesis: none;
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+    -webkit-text-stroke: 0.18px currentColor;
+    text-shadow: 0 0 0.45px currentColor;
   }
 
   .welcome-sub {
     margin: 0 0 22px;
-    font-size: 14px;
-    color: var(--slate-600);
-    font-weight: 600;
+    font-size: 15px;
+    color: var(--slate-700);
+    font-weight: 700;
     line-height: 1.65;
     text-wrap: pretty;
     word-break: normal;
     overflow-wrap: normal;
+    text-rendering: geometricPrecision;
+    font-synthesis: none;
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+    -webkit-text-stroke: 0.08px currentColor;
   }
 
   .name-form {
@@ -1513,6 +1527,14 @@
       padding: 18px 22px 24px;
       border-radius: 22px 22px 0 0;
       background: #fff;
+    }
+    .welcome-title {
+      font-size: 26px;
+      line-height: 1.38;
+    }
+    .welcome-sub {
+      font-size: 14px;
+      line-height: 1.6;
     }
   }
   @media (max-width: 520px) {
