@@ -265,22 +265,63 @@
 
   .welcome-card {
     width: 100%;
-    max-width: 480px;
+    max-width: 980px;
     background: rgba(255, 255, 255, 0.98);
     border-radius: 26px;
     overflow: hidden;
     box-shadow: var(--shadow-lg);
     border: 1px solid rgba(240, 185, 41, 0.45);
+    display: grid;
+    grid-template-columns: minmax(0, 58%) minmax(300px, 42%);
+    grid-template-areas: "content photo";
+    position: relative;
   }
 
   .welcome-gold-bar {
     height: 7px;
     background: linear-gradient(90deg, #b8860b 0%, #f5c542 50%, #b8860b 100%);
+    grid-column: 1 / -1;
+    z-index: 3;
   }
 
   .welcome-body {
-    padding: 28px 22px 24px;
+    grid-area: content;
+    padding: 34px 38px 30px;
     text-align: center;
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.96);
+  }
+
+  .welcome-photo {
+    grid-area: photo;
+    min-height: 620px;
+    overflow: hidden;
+    position: relative;
+    background:
+      linear-gradient(135deg, rgba(11, 30, 63, 0.06), rgba(29, 78, 216, 0.04));
+  }
+  .welcome-photo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.82) 8%,
+      rgba(255, 255, 255, 0.18) 26%,
+      rgba(255, 255, 255, 0) 46%
+    );
+  }
+  .welcome-photo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: 50% 18%;
+    filter: saturate(0.88) contrast(1.04);
   }
 
   .emblem-circle {
@@ -1167,7 +1208,7 @@
   /* ---- THEME TOGGLE ---- */
   .welcome-top-actions {
     width: 100%;
-    max-width: 480px;
+    max-width: 980px;
     display: flex;
     justify-content: flex-end;
     margin-bottom: 12px;
@@ -1252,6 +1293,9 @@
   body.dark-theme .chip,
   body.dark-theme .resource-search {
     border-color: #27354a;
+  }
+  body.dark-theme .welcome-body {
+    background: #111f33;
   }
   body.dark-theme .welcome-title,
   body.dark-theme .name-label,
@@ -1411,6 +1455,36 @@
     background: #f0b929;
     color: #071733;
   }
+  @media (max-width: 820px) {
+    .welcome-card {
+      max-width: 480px;
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "photo"
+        "content";
+    }
+    .welcome-photo {
+      min-height: 320px;
+      height: 320px;
+    }
+    .welcome-photo::before {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0) 62%,
+        rgba(255, 255, 255, 0.72) 84%,
+        rgba(255, 255, 255, 0.98) 100%
+      );
+    }
+    .welcome-photo img {
+      object-position: 50% 16%;
+    }
+    .welcome-body {
+      margin-top: -28px;
+      padding: 18px 22px 24px;
+      border-radius: 22px 22px 0 0;
+      background: rgba(255, 255, 255, 0.96);
+    }
+  }
   @media (max-width: 520px) {
     .theme-toggle {
       min-width: 48px;
@@ -1453,7 +1527,6 @@
       <div class="welcome-card">
         <div class="welcome-gold-bar"></div>
         <div class="welcome-body">
-          <div class="emblem-circle">∑</div>
           <div><span class="teacher-pill">🎓පාසල් ගුරු•ලහිරු Y බණ්ඩාර</span></div>
           <h1 class="welcome-title">සූත්‍ර වලින් එහා ගණිතය දකින්න සාදරයෙන් පිළිගන්නවා!</h1>
           <p class="welcome-sub">6 සිට 11 ශ්‍රේණිය දක්වා පාඩම්, Game, Simulation , Tute, Modules  සහ Past papers එකම තැනකින්.</p>
@@ -1481,6 +1554,9 @@
             <span class="mini-feat">📘 Tute &amp; Modules</span>
             <span class="mini-feat">🎮 Games &amp; Simulation </span>
           </div>
+        </div>
+        <div class="welcome-photo" aria-label="ලහිරු Y බණ්ඩාර">
+          <img src="assets/lahiru-bandara.webp" alt="ලහිරු Y බණ්ඩාර">
         </div>
       </div>
 
