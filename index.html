@@ -331,7 +331,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 2;
+    z-index: 1;
     pointer-events: none;
     background: linear-gradient(
       90deg,
@@ -381,6 +381,9 @@
   }
 
   .welcome-title {
+    position: relative;
+    z-index: 3;
+    overflow: visible;
     margin: 0 0 8px;
     font-size: clamp(24px, 5.6vw, 30px);
     font-weight: 900;
@@ -1523,14 +1526,14 @@
       object-position: 50% 16%;
     }
     .welcome-body {
-      margin-top: -28px;
+      margin-top: 0;
       padding: 18px 22px 24px;
       border-radius: 22px 22px 0 0;
       background: #fff;
     }
     .welcome-title {
       font-size: 26px;
-      line-height: 1.38;
+      line-height: 1.42;
     }
     .welcome-sub {
       font-size: 14px;
