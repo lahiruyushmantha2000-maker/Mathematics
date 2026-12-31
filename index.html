@@ -1165,11 +1165,15 @@
   }
 
   /* ---- THEME TOGGLE ---- */
+  .welcome-top-actions {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+  }
+
   .theme-toggle {
-    position: fixed;
-    right: 18px;
-    bottom: 18px;
-    z-index: 100;
     min-width: 52px;
     height: 52px;
     border: 2px solid rgba(240, 185, 41, 0.75);
@@ -1409,8 +1413,6 @@
   }
   @media (max-width: 520px) {
     .theme-toggle {
-      right: 12px;
-      bottom: 12px;
       min-width: 48px;
       height: 48px;
       padding: 0 12px;
@@ -1419,11 +1421,6 @@
 </style>
 </head>
 <body class="welcome-mode">
-
-  <button type="button" class="theme-toggle" id="themeToggle" aria-label="අඳුරු තේමාව බලන්න" title="අඳුරු / ආලෝක තේමාව">
-    <span class="theme-toggle-icon" id="themeIcon" aria-hidden="true">🌙</span>
-    <span id="themeLabel">අඳුරු</span>
-  </button>
 
   <!-- STICKY TOP NAV (HIDDEN ON WELCOME PAGE) -->
   <header class="topbar" id="topbar">
@@ -1447,6 +1444,12 @@
   ====================================================================== -->
   <section class="view active" id="view-welcome" aria-label="පිළිගැනීමේ පිටුව">
     <div class="welcome-wrap">
+      <div class="welcome-top-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="අඳුරු තේමාව බලන්න" title="අඳුරු / ආලෝක තේමාව">
+          <span class="theme-toggle-icon" id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel">අඳුරු</span>
+        </button>
+      </div>
       <div class="welcome-card">
         <div class="welcome-gold-bar"></div>
         <div class="welcome-body">
