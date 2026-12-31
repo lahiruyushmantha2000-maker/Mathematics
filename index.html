@@ -7,10 +7,23 @@
 <meta name="description" content="ගණිත පන්තිය (6–11 ශ්‍රේණි) — විශේෂ දැනුවත් කිරීම්, Past Paper, Tute, Modules , Lesson and Simulation.">
 <meta name="theme-color" content="#071733">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071733'/%3E%3Cpath d='M14 48V16h36' fill='none' stroke='%23f0b929' stroke-width='5'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='Georgia' font-weight='700' fill='white'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  @font-face {
+    font-family: "Noto Sans Sinhala Local";
+    src: url("assets/fonts/NotoSansSinhala-Regular.ttf") format("truetype");
+    font-weight: 400 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Noto Sans Sinhala Local";
+    src: url("assets/fonts/NotoSansSinhala-Bold.ttf") format("truetype");
+    font-weight: 700 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
   :root {
     --navy-950: #071733;
     --navy-900: #0b1e3f;
@@ -99,9 +112,19 @@
     margin: 0;
     padding: 0;
     min-height: 100%;
-    font-family: "Noto Sans Sinhala", "Nirmala UI", "Iskoola Pota", system-ui, -apple-system, sans-serif;
+    font-family: "Noto Sans Sinhala Local", "Noto Sans Sinhala", "Nirmala UI", "Iskoola Pota", system-ui, -apple-system, sans-serif;
     color: var(--slate-900);
     line-height: 1.55;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  [lang="si"],
+  :lang(si) {
+    font-family: "Noto Sans Sinhala Local", "Noto Sans Sinhala", "Nirmala UI", "Iskoola Pota", sans-serif;
+    font-feature-settings: "liga" 1, "clig" 1, "calt" 1;
+    font-kerning: normal;
   }
 
   body {
@@ -359,14 +382,21 @@
     font-size: clamp(22px, 5.6vw, 28px);
     font-weight: 800;
     color: var(--navy-950);
-    line-height: 1.35;
+    line-height: 1.5;
+    text-wrap: balance;
+    word-break: normal;
+    overflow-wrap: normal;
   }
 
   .welcome-sub {
     margin: 0 0 22px;
-    font-size: 13.5px;
+    font-size: 14px;
     color: var(--slate-600);
     font-weight: 600;
+    line-height: 1.65;
+    text-wrap: pretty;
+    word-break: normal;
+    overflow-wrap: normal;
   }
 
   .name-form {
@@ -1527,7 +1557,7 @@
       <div class="welcome-card">
         <div class="welcome-gold-bar"></div>
         <div class="welcome-body">
-          <h1 class="welcome-title">සූත්‍ර වලින් එහා ගණිතය දකින්න සාදරයෙන් පිළිගන්නවා!</h1>
+          <h1 class="welcome-title">සූත්‍ර වලින් එහා ගණිතය<br>දකින්න සාදරයෙන්<br>පිළිගන්නවා!</h1>
           <p class="welcome-sub">6 සිට 11 ශ්‍රේණිය දක්වා පාඩම්, Game, Simulation , Tute, Modules  සහ Past papers එකම තැනකින්.</p>
 
           <form class="name-form" id="nameForm" novalidate>
