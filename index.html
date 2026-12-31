@@ -1163,9 +1163,192 @@
     background: var(--wa); color: #fff; text-decoration: none;
     padding: 6px 13px; border-radius: 999px; font-weight: 800; font-size: 12px;
   }
+
+  /* ---- THEME TOGGLE ---- */
+  .theme-toggle {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 100;
+    min-width: 52px;
+    height: 52px;
+    border: 2px solid rgba(240, 185, 41, 0.75);
+    border-radius: 999px;
+    background: var(--navy-950);
+    color: #fff;
+    box-shadow: 0 10px 28px rgba(7, 23, 51, 0.28);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .theme-toggle:hover { transform: translateY(-2px); }
+  .theme-toggle:active { transform: scale(0.96); }
+  .theme-toggle-icon { font-size: 20px; line-height: 1; }
+
+  body.dark-theme {
+    --bg-light: #091426;
+    --white: #f8fafc;
+    --slate-900: #f1f5f9;
+    --slate-700: #d4dbe7;
+    --slate-600: #b8c2d1;
+    --slate-500: #93a4b8;
+    --slate-300: #334155;
+    --slate-200: #27354a;
+    --slate-100: #172235;
+    --royal-50: #17263f;
+    --gold-50: #3b321c;
+    --emerald-50: #12342a;
+    --rose-50: #40212a;
+    --violet-50: #29233f;
+    background-color: #091426;
+  }
+  body.dark-theme:not(.welcome-mode) {
+    background-image:
+      linear-gradient(rgba(9, 20, 38, 0.94), rgba(9, 20, 38, 0.94)),
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22320%22%20height=%22320%22%20viewBox=%220%200%20320%20320%22%3E%3Cpath%20d=%22M32%200H0V32%22%20fill=%22none%22%20stroke=%22rgba(148,163,184,0.08)%22%20stroke-width=%221%22/%3E%3C/svg%3E");
+  }
+  body.dark-theme.welcome-mode {
+    background-color: #071733;
+  }
+  body.dark-theme .welcome-card,
+  body.dark-theme .grade-card,
+  body.dark-theme .hub-card,
+  body.dark-theme .section-card,
+  body.dark-theme .notice-card,
+  body.dark-theme .lesson-card,
+  body.dark-theme .res-card,
+  body.dark-theme .sim-panel,
+  body.dark-theme .empty-card,
+  body.dark-theme .bnav-btn,
+  body.dark-theme .breadcrumb,
+  body.dark-theme .chip,
+  body.dark-theme .resource-search,
+  body.dark-theme .sz-digits,
+  body.dark-theme .sz-d {
+    background: #111f33;
+  }
+  body.dark-theme .welcome-card,
+  body.dark-theme .grade-card,
+  body.dark-theme .hub-card,
+  body.dark-theme .section-card,
+  body.dark-theme .notice-card,
+  body.dark-theme .lesson-card,
+  body.dark-theme .res-card,
+  body.dark-theme .sim-panel,
+  body.dark-theme .empty-card,
+  body.dark-theme .bnav-btn,
+  body.dark-theme .breadcrumb,
+  body.dark-theme .chip,
+  body.dark-theme .resource-search {
+    border-color: #27354a;
+  }
+  body.dark-theme .welcome-title,
+  body.dark-theme .name-label,
+  body.dark-theme .bc-curr,
+  body.dark-theme .hub-title,
+  body.dark-theme .section-heading,
+  body.dark-theme .notice-title,
+  body.dark-theme .lesson-title,
+  body.dark-theme .res-title,
+  body.dark-theme .empty-title,
+  body.dark-theme .sim-std-val,
+  body.dark-theme .sim-inspector strong,
+  body.dark-theme .bnav-btn,
+  body.dark-theme .lesson-num,
+  body.dark-theme .sz-d {
+    color: #f1f5f9;
+  }
+  body.dark-theme .welcome-sub,
+  body.dark-theme .mini-feat,
+  body.dark-theme .breadcrumb,
+  body.dark-theme .hub-desc,
+  body.dark-theme .notice-meta,
+  body.dark-theme .notice-body,
+  body.dark-theme .lesson-sub,
+  body.dark-theme .res-desc,
+  body.dark-theme .res-meta,
+  body.dark-theme .empty-desc,
+  body.dark-theme .count-pill,
+  body.dark-theme .badge.soon,
+  body.dark-theme .sim-std-label {
+    color: #b8c2d1;
+  }
+  body.dark-theme .name-input,
+  body.dark-theme .sim-input,
+  body.dark-theme .preset-btn,
+  body.dark-theme .lesson-num,
+  body.dark-theme .mini-feat,
+  body.dark-theme .count-pill,
+  body.dark-theme .sim-std-box,
+  body.dark-theme .sz-d {
+    background: #172235;
+  }
+  body.dark-theme .name-input,
+  body.dark-theme .sim-input,
+  body.dark-theme .resource-search {
+    color: #f1f5f9;
+  }
+  body.dark-theme .name-input:focus,
+  body.dark-theme .sim-input:focus {
+    background: #111f33;
+  }
+  body.dark-theme .welcome-features {
+    border-top-color: #27354a;
+  }
+  body.dark-theme .hub-card.featured {
+    background: linear-gradient(135deg, #12342a 0%, #111f33 75%);
+    border-color: #166534;
+  }
+  body.dark-theme .hub-card.featured-purple,
+  body.dark-theme .res-card.tute-live {
+    background: linear-gradient(135deg, #29233f 0%, #111f33 75%);
+  }
+  body.dark-theme .lesson-card.live,
+  body.dark-theme .res-card.game-live {
+    background: linear-gradient(135deg, #12342a 0%, #111f33 72%);
+  }
+  body.dark-theme .res-card.sim-live,
+  body.dark-theme .sim-std-box {
+    background: linear-gradient(135deg, #17263f 0%, #111f33 72%);
+  }
+  body.dark-theme .sim-inspector {
+    background: #3b321c;
+    color: #fef3c7;
+    border-color: #b45309;
+  }
+  body.dark-theme .sim-word-note {
+    background: #12342a;
+    color: #86efac;
+    border-color: #166534;
+  }
+  body.dark-theme .theme-toggle {
+    background: #f0b929;
+    color: #071733;
+  }
+  @media (max-width: 520px) {
+    .theme-toggle {
+      right: 12px;
+      bottom: 12px;
+      min-width: 48px;
+      height: 48px;
+      padding: 0 12px;
+    }
+  }
 </style>
 </head>
 <body class="welcome-mode">
+
+  <button type="button" class="theme-toggle" id="themeToggle" aria-label="අඳුරු තේමාව බලන්න" title="අඳුරු / ආලෝක තේමාව">
+    <span class="theme-toggle-icon" id="themeIcon" aria-hidden="true">🌙</span>
+    <span id="themeLabel">අඳුරු</span>
+  </button>
 
   <!-- STICKY TOP NAV (HIDDEN ON WELCOME PAGE) -->
   <header class="topbar" id="topbar">
@@ -1537,6 +1720,7 @@ const ZONE_META = [
    APP STATE & HELPERS
 ============================================================================ */
 const STUDENT_KEY = "lyb_student_name_v1";
+const THEME_KEY = "lyb_theme_v1";
 let currentRoute = { view: "welcome", grade: null, lessonId: null };
 let activePaperFilter = "all";
 let simState = { raw: "1444885630", selectedPosFromRight: 6 };
@@ -1564,6 +1748,33 @@ function setStudentName(name) {
   const clean = name.trim().slice(0, 40);
   try { localStorage.setItem(STUDENT_KEY, clean); } catch (e) {}
   updateHeaderStudent();
+}
+
+function getSavedTheme() {
+  try { return localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; }
+  catch (e) { return "light"; }
+}
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.body.classList.toggle("dark-theme", isDark);
+  const icon = document.getElementById("themeIcon");
+  const label = document.getElementById("themeLabel");
+  const toggle = document.getElementById("themeToggle");
+  if (icon) icon.textContent = isDark ? "☀️" : "🌙";
+  if (label) label.textContent = isDark ? "ආලෝක" : "අඳුරු";
+  if (toggle) {
+    toggle.setAttribute("aria-label", isDark ? "ආලෝක තේමාව බලන්න" : "අඳුරු තේමාව බලන්න");
+    toggle.setAttribute("title", isDark ? "ආලෝක තේමාවට මාරු වන්න" : "අඳුරු තේමාවට මාරු වන්න");
+  }
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.setAttribute("content", isDark ? "#091426" : "#071733");
+}
+
+function toggleTheme() {
+  const nextTheme = document.body.classList.contains("dark-theme") ? "light" : "dark";
+  applyTheme(nextTheme);
+  try { localStorage.setItem(THEME_KEY, nextTheme); } catch (e) {}
 }
 
 function updateHeaderStudent() {
@@ -2290,10 +2501,13 @@ document.getElementById("lessonSearch").addEventListener("input", (e) => {
   if (currentRoute.grade) renderLessonsPage(getGrade(currentRoute.grade));
 });
 
+document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+
 window.addEventListener("hashchange", () => {
   renderRoute(parseHash(window.location.hash));
 });
 
+applyTheme(getSavedTheme());
 renderRoute(parseHash(window.location.hash));
 </script>
 </body>
