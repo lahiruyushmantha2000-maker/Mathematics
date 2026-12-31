@@ -1817,7 +1817,7 @@ function renderGradeDashboard(g) {
     <button type="button" class="hub-card" style="--hc:#1d4ed8" onclick="navigate('papers', ${g.id})">
       <div class="hub-icon blue">📝</div>
       <div class="hub-body">
-        <h2 class="hub-title">පාස්ට් පේපර්</h2>
+        <h2 class="hub-title">Past paper</h2>
         <p class="hub-desc">වාර විභාග, ආදර්ශ පත්‍ර සහ පසුගිය විභාග ප්‍රශ්න පත්‍ර (PDF).</p>
         <div class="hub-foot">
           <span class="count-pill">ප්‍රශ්න පත්‍ර ${papers.length}</span>
@@ -1829,7 +1829,7 @@ function renderGradeDashboard(g) {
     <button type="button" class="hub-card ${tutes.length > 0 ? "featured-purple" : ""}" style="--hc:#7c3aed" onclick="navigate('tutes', ${g.id})">
       <div class="hub-icon purple">📘</div>
       <div class="hub-body">
-        <h2 class="hub-title">Tute &amp; මොඩියුල</h2>
+        <h2 class="hub-title">Tute &amp; Modules</h2>
         <p class="hub-desc">පාඩම් මොඩියුල, සටහන්, ක්‍රියාකාරකම් සහ අභ්‍යාස ටියුට් (PDF).</p>
         <div class="hub-foot">
           <span class="count-pill ${tutes.length > 0 ? "live-purple" : ""}">${tutes.length > 0 ? `● PDF ${tutes.length}ක් ඇත` : `ටියුට් / මොඩියුල 0`}</span>
@@ -1841,7 +1841,7 @@ function renderGradeDashboard(g) {
     <button type="button" class="hub-card ${liveCount > 0 ? "featured" : ""}" style="--hc:#059669" onclick="navigate('lessons', ${g.id})">
       <div class="hub-icon green">📚</div>
       <div class="hub-body">
-        <h2 class="hub-title">පාඩම් (ගේම් &amp; සිමුලේෂන්)</h2>
+        <h2 class="hub-title">පාඩම් (Games &amp; Simulation)</h2>
         <p class="hub-desc">පාඩමෙන් පාඩමට තෝරාගෙන අන්තර්ක්‍රියාකාරී ගේම් සහ සිමුලේෂන් සිදුකරන්න.</p>
         <div class="hub-foot">
           <span class="count-pill ${liveCount > 0 ? "live" : ""}">${liveCount > 0 ? `● ගේම්/පාඩම් ${liveCount} සක්‍රියයි` : `පාඩම් ${lessons.length}`}</span>
@@ -1859,7 +1859,7 @@ function renderPdfActions(url, btnColorClass, downloadLabel) {
   }
   return `
     <div class="btn-row">
-      <a class="cta-btn soft" href="${escapeHtml(url)}" target="_blank" rel="noopener">👁 බලන්න</a>
+      <a class="cta-btn soft" href="${escapeHtml(url)}" target="_blank" rel="noopener">👁 View</a>
       <a class="cta-btn ${btnColorClass}" href="${escapeHtml(url)}" download>⬇ Download</a>
     </div>
   `;
@@ -1902,7 +1902,7 @@ function renderPapersPage(g) {
   ]);
   document.getElementById("papersBanner").innerHTML = `
     <div class="banner-kicker">📝 ${g.label}</div>
-    <h1>පාස්ට් පේපර් &amp; ප්‍රශ්න පත්‍ර</h1>
+    <h1>Past paper &amp; ප්‍රශ්න පත්‍ර</h1>
     <p>අවශ්‍ය වර්ගය තෝරා PDF ප්‍රශ්න පත්‍ර බලන්න හෝ බාගත කරගන්න.</p>
   `;
 
@@ -1956,7 +1956,7 @@ function renderTutesPage(g) {
   ]);
   document.getElementById("tutesBanner").innerHTML = `
     <div class="banner-kicker">📘 ${g.label}</div>
-    <h1>Tute &amp; මොඩියුල Download</h1>
+    <h1>Tute &amp; Modules Download</h1>
     <p>පාඩම් මොඩියුල, සටහන් සහ අභ්‍යාස ටියුට් (PDF) මෙතැනින් බලන්න හෝ බාගත කරගන්න.</p>
   `;
   const tutes = getGradeTutes(g.id).filter(t =>
@@ -2056,7 +2056,7 @@ function renderLessonDetailPage(g, lessonId) {
   // Games section
   if ((lesson.games || []).length > 0) {
     html += `<div class="section-card" style="margin-bottom:14px;">
-      <h2 class="section-heading">🎮 අන්තර්ක්‍රියාකාරී ගේම්</h2>
+      <h2 class="section-heading">🎮 අන්තර්ක්‍රියාකාරී Games</h2>
       <div class="items-grid" style="grid-template-columns:1fr;">`;
     html += lesson.games.map(gm => {
       const best = readSavedScore(gm.scoreKey);
@@ -2076,7 +2076,7 @@ function renderLessonDetailPage(g, lessonId) {
           </div>
           <p class="res-desc">${escapeHtml(gm.desc)}</p>
           ${best > 0 ? `<div class="best-pill">🏆 ඔබේ හොඳම ලකුණු: ${best}</div>` : ""}
-          <a class="cta-btn green" href="${escapeHtml(gameHref)}">▶ ගේම් එක සෙල්ලම් කරන්න</a>
+          <a class="cta-btn green" href="${escapeHtml(gameHref)}">▶ Play Game</a>
         </article>
       `;
     }).join("");
@@ -2086,7 +2086,7 @@ function renderLessonDetailPage(g, lessonId) {
   // Simulations section
   if ((lesson.simulations || []).length > 0) {
     html += `<div class="section-card" style="margin-bottom:14px;">
-      <h2 class="section-heading">🧪 අන්තර්ක්‍රියාකාරී සිමුලේෂන්</h2>`;
+      <h2 class="section-heading">🧪 අන්තර්ක්‍රියාකාරී Simulation</h2>`;
     lesson.simulations.forEach(sim => {
       if (sim.type === "builtin-number-zones") {
         html += `
@@ -2111,7 +2111,7 @@ function renderLessonDetailPage(g, lessonId) {
               <div><h3 class="res-title">${escapeHtml(sim.title)}</h3></div>
             </div>
             <p class="res-desc">${escapeHtml(sim.desc)}</p>
-            <a class="cta-btn blue" href="${escapeHtml(sim.url)}" target="_blank" rel="noopener">🧪 සිමුලේෂන් එක විවෘත කරන්න</a>
+            <a class="cta-btn blue" href="${escapeHtml(sim.url)}" target="_blank" rel="noopener">🧪 Open Simulation</a>
           </article>
         `;
       }
@@ -2123,7 +2123,7 @@ function renderLessonDetailPage(g, lessonId) {
   const relTutes = getGradeTutes(g.id).filter(t => t.lesson && lesson.title.includes(t.lesson));
   if (relTutes.length > 0) {
     html += `<div class="section-card">
-      <h2 class="section-heading">📘 මෙම පාඩමට අදාළ ටියුට් / මොඩියුල</h2>
+      <h2 class="section-heading">📘 මෙම පාඩමට අදාළ Tute / Modules</h2>
       <div class="items-grid">
         ${relTutes.map(t => renderPdfActions(t.url, "purple", t.title)).join("")}
       </div>
